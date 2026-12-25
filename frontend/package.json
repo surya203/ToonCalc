@@ -1,0 +1,12 @@
+{
+  "name": "tooncalc-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ToonCalc MVP - cute funny kids cartoon calculator frontend (zero dependencies)",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "preview": "node server.mjs"
+  }
+}
