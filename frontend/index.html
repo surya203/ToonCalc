@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd6ec" />
+  <title>ToonCalc — Cute Funny Kids Calculator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='26' fill='%23ffd1e8' stroke='%23e0569b' stroke-width='4'/%3E%3Ccircle cx='23' cy='32' r='5' fill='%233a2a4a'/%3E%3Ccircle cx='41' cy='32' r='5' fill='%233a2a4a'/%3E%3Cpath d='M24 43q8 8 16 0' stroke='%233a2a4a' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="floaty f1">★</span><span class="floaty f2">♥</span><span class="floaty f3">●</span>
+    <span class="floaty f4">✦</span><span class="floaty f5">▲</span><span class="floaty f6">✿</span>
+    <span class="floaty f7">★</span><span class="floaty f8">♥</span>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <header class="title-row">
+      <h1 class="logo"><span>Toon</span><span>Calc</span></h1>
+      <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true" title="Toggle sounds">
+        <span class="sound-icon" aria-hidden="true">🔊</span><span class="sound-label">Sound ON</span>
+      </button>
+    </header>
+
+    <section class="calc" aria-label="ToonCalc calculator">
+      <!-- Mascot + speech bubble -->
+      <div class="mascot-zone">
+        <div class="mascot-wrap" id="mascotWrap" data-mood="idle">
+          <svg id="mascot" class="mascot" viewBox="0 0 220 200" role="img" aria-label="Momo the calculator mascot, feeling idle">
+            <defs>
+              <radialGradient id="faceGrad" cx="50%" cy="38%" r="65%">
+                <stop offset="0%" stop-color="#fff4fb" />
+                <stop offset="70%" stop-color="#ffd6ec" />
+                <stop offset="100%" stop-color="#ffb8dd" />
+              </radialGradient>
+              <radialGradient id="irisGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#8fd3ff" />
+                <stop offset="55%" stop-color="#5a7bff" />
+                <stop offset="100%" stop-color="#3b2f8f" />
+              </radialGradient>
+              <radialGradient id="starIris" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fff6a8" />
+                <stop offset="60%" stop-color="#ffb347" />
+                <stop offset="100%" stop-color="#ff6fae" />
+              </radialGradient>
+              <linearGradient id="capeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff5d7a" />
+                <stop offset="100%" stop-color="#c81d4e" />
+              </linearGradient>
+              <linearGradient id="auraGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#ffe66d" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#ff9f1c" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- HERO: aura burst -->
+            <g class="fx fx-hero">
+              <g class="aura">
+                <polygon points="110,8 124,62 178,30 146,84 206,96 146,112 180,166 124,136 110,196 96,136 40,166 74,112 14,96 74,84 42,30 96,62" fill="url(#auraGrad)" />
+              </g>
+            </g>
+
+            <!-- HERO: cape -->
+            <g class="fx fx-hero cape">
+              <path d="M62 118 Q30 150 40 190 Q75 176 110 186 Q145 176 180 190 Q190 150 158 118 Z" fill="url(#capeGrad)" stroke="#8f1238" stroke-width="4" stroke-linejoin="round" />
+            </g>
+
+            <g class="character">
+              <!-- antenna -->
+              <g class="antenna">
+                <path d="M110 44 Q104 26 112 16" stroke="#e0569b" stroke-width="5" fill="none" stroke-linecap="round" />
+                <path class="antenna-star" d="M112 4 l3.2 6.6 7.2 1 -5.2 5.1 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.2 -5.1 7.2 -1z" fill="#ffe066" stroke="#f0a500" stroke-width="2" stroke-linejoin="round" />
+              </g>
+              <!-- cat ears -->
+              <path d="M52 70 L44 26 Q70 34 84 52 Z" fill="#ffc2e2" stroke="#e0569b" stroke-width="4" stroke-linejoin="round" />
+              <path d="M56 62 L52 38 Q66 43 74 54 Z" fill="#ff8fc6" />
+              <path d="M168 70 L176 26 Q150 34 136 52 Z" fill="#ffc2e2" stroke="#e0569b" stroke-width="4" stroke-linejoin="round" />
+              <path d="M164 62 L168 38 Q154 43 146 54 Z" fill="#ff8fc6" />
+
+              <!-- head -->
+              <ellipse cx="110" cy="112" rx="76" ry="68" fill="url(#faceGrad)" stroke="#e0569b" stroke-width="5" />
+
+              <!-- hair tuft -->
+              <path d="M78 56 Q92 40 104 54 Q112 36 124 52 Q138 42 144 58 Q120 50 78 56Z" fill="#ff9fd0" stroke="#e0569b" stroke-width="3" stroke-linejoin="round" />
+
+              <!-- star hairclip -->
+              <g class="hairclip">
+                <path d="M158 62 l3.4 7 7.6 1.1 -5.5 5.4 1.3 7.6 -6.8 -3.6 -6.8 3.6 1.3 -7.6 -5.5 -5.4 7.6 -1.1z" fill="#7ee8fa" stroke="#2aa9c9" stroke-width="2.2" stroke-linejoin="round" />
+              </g>
+
+              <!-- blush -->
+              <g class="blush">
+                <ellipse cx="62" cy="128" rx="13" ry="8" fill="#ff8fb8" opacity="0.75" />
+                <ellipse cx="158" cy="128" rx="13" ry="8" fill="#ff8fb8" opacity="0.75" />
+                <g class="blush-lines" stroke="#e0569b" stroke-width="2" stroke-linecap="round" opacity="0.7">
+                  <path d="M56 126 l3 5 M62 125 l3 5 M68 126 l3 5" />
+                  <path d="M152 126 l3 5 M158 125 l3 5 M164 126 l3 5" />
+                </g>
+              </g>
+
+              <!-- ===== EYES ===== -->
+              <!-- idle: big sparkly anime eyes, blink -->
+              <g class="eyes eyes-idle">
+                <g class="blink">
+                  <ellipse cx="80" cy="108" rx="17" ry="21" fill="#2b1d3a" />
+                  <ellipse cx="140" cy="108" rx="17" ry="21" fill="#2b1d3a" />
+                  <ellipse cx="80" cy="112" rx="12" ry="14" fill="url(#irisGrad)" />
+                  <ellipse cx="140" cy="112" rx="12" ry="14" fill="url(#irisGrad)" />
+                  <ellipse cx="80" cy="114" rx="6" ry="8" fill="#1b1230" />
+                  <ellipse cx="140" cy="114" rx="6" ry="8" fill="#1b1230" />
+                  <circle cx="74" cy="100" r="6" fill="#fff" />
+                  <circle cx="134" cy="100" r="6" fill="#fff" />
+                  <circle cx="86" cy="118" r="3" fill="#fff" opacity="0.9" />
+                  <circle cx="146" cy="118" r="3" fill="#fff" opacity="0.9" />
+                </g>
+              </g>
+              <!-- happy: ^ ^ -->
+              <g class="eyes eyes-happy" fill="none" stroke="#2b1d3a" stroke-width="6" stroke-linecap="round">
+                <path d="M62 114 Q80 92 98 114" />
+                <path d="M122 114 Q140 92 158 114" />
+              </g>
+              <!-- amazed: huge starry eyes -->
+              <g class="eyes eyes-amazed">
+                <ellipse cx="78" cy="108" rx="23" ry="26" fill="#2b1d3a" />
+                <ellipse cx="142" cy="108" rx="23" ry="26" fill="#2b1d3a" />
+                <ellipse cx="78" cy="110" rx="18" ry="20" fill="url(#starIris)" />
+                <ellipse cx="142" cy="110" rx="18" ry="20" fill="url(#starIris)" />
+                <path class="twinkle" d="M78 96 l3.5 8 8.5 1 -6.3 5.8 1.8 8.4 -7.5 -4.3 -7.5 4.3 1.8 -8.4 -6.3 -5.8 8.5 -1z" fill="#fffbe0" />
+                <path class="twinkle" d="M142 96 l3.5 8 8.5 1 -6.3 5.8 1.8 8.4 -7.5 -4.3 -7.5 4.3 1.8 -8.4 -6.3 -5.8 8.5 -1z" fill="#fffbe0" />
+                <circle cx="70" cy="98" r="5" fill="#fff" />
+                <circle cx="134" cy="98" r="5" fill="#fff" />
+              </g>
+              <!-- dizzy: spirals -->
+              <g class="eyes eyes-dizzy" fill="none" stroke="#2b1d3a" stroke-width="4" stroke-linecap="round">
+                <path class="spiral" d="M80 108 m0 -2 a2 2 0 1 1 2 3 a5 5 0 1 1 -6 -5 a9 9 0 1 1 11 8 a13 13 0 1 1 -16 -11 a17 17 0 1 1 20 13" />
+                <path class="spiral" d="M140 108 m0 -2 a2 2 0 1 1 2 3 a5 5 0 1 1 -6 -5 a9 9 0 1 1 11 8 a13 13 0 1 1 -16 -11 a17 17 0 1 1 20 13" />
+              </g>
+              <!-- silly: wink + open eye looking sideways -->
+              <g class="eyes eyes-silly">
+                <path d="M62 110 Q80 96 98 110" fill="none" stroke="#2b1d3a" stroke-width="6" stroke-linecap="round" />
+                <path d="M96 104 l6 -4" stroke="#2b1d3a" stroke-width="4" stroke-linecap="round" />
+                <ellipse cx="140" cy="108" rx="17" ry="21" fill="#2b1d3a" />
+                <ellipse cx="143" cy="112" rx="12" ry="14" fill="url(#irisGrad)" />
+                <ellipse cx="146" cy="113" rx="6" ry="8" fill="#1b1230" />
+                <circle cx="136" cy="100" r="6" fill="#fff" />
+              </g>
+              <!-- hero: determined glowing eyes + visor shades -->
+              <g class="eyes eyes-hero">
+                <path d="M58 96 L102 100 L98 122 Q80 130 64 120 Z" fill="#1d2b4f" stroke="#0d1530" stroke-width="3" stroke-linejoin="round" />
+                <path d="M162 96 L118 100 L122 122 Q140 130 156 120 Z" fill="#1d2b4f" stroke="#0d1530" stroke-width="3" stroke-linejoin="round" />
+                <path d="M102 104 Q110 100 118 104" fill="none" stroke="#0d1530" stroke-width="4" />
+                <path d="M52 94 L60 96" stroke="#0d1530" stroke-width="4" stroke-linecap="round" />
+                <path d="M168 94 L160 96" stroke="#0d1530" stroke-width="4" stroke-linecap="round" />
+                <path d="M66 102 L84 104" stroke="#7ef9ff" stroke-width="3.5" stroke-linecap="round" opacity="0.95" />
+                <path d="M136 104 L154 102" stroke="#7ef9ff" stroke-width="3.5" stroke-linecap="round" opacity="0.95" />
+                <path d="M60 90 L100 92" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round" />
+                <path d="M160 90 L120 92" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round" />
+              </g>
+
+              <!-- ===== MOUTHS ===== -->
+              <g class="mouth mouth-idle">
+                <path d="M98 140 Q110 152 122 140" fill="none" stroke="#2b1d3a" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+              <g class="mouth mouth-happy">
+                <path d="M92 138 Q110 166 128 138 Z" fill="#c8324f" stroke="#2b1d3a" stroke-width="4" stroke-linejoin="round" />
+                <path d="M100 152 Q110 146 120 152 Q110 160 100 152Z" fill="#ff8fb1" />
+              </g>
+              <g class="mouth mouth-amazed">
+                <ellipse cx="110" cy="146" rx="11" ry="13" fill="#c8324f" stroke="#2b1d3a" stroke-width="4" />
+                <ellipse cx="110" cy="152" rx="6" ry="4" fill="#ff8fb1" />
+              </g>
+              <g class="mouth mouth-dizzy">
+                <path d="M94 146 q5 -7 10 0 t10 0 t10 0" fill="none" stroke="#2b1d3a" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+              <g class="mouth mouth-silly">
+                <path d="M94 138 Q110 150 126 140" fill="none" stroke="#2b1d3a" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M108 144 q0 16 9 16 q8 0 7 -14" fill="#ff6f9c" stroke="#2b1d3a" stroke-width="3.5" stroke-linejoin="round" />
+              </g>
+              <g class="mouth mouth-hero">
+                <path d="M96 140 Q112 154 126 138" fill="none" stroke="#2b1d3a" stroke-width="5" stroke-linecap="round" />
+                <path d="M122 139 l3 5" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+              </g>
+
+              <!-- little paws -->
+              <g class="paws">
+                <ellipse class="paw paw-l" cx="70" cy="172" rx="14" ry="10" fill="#ffe3f2" stroke="#e0569b" stroke-width="4" />
+                <ellipse class="paw paw-r" cx="150" cy="172" rx="14" ry="10" fill="#ffe3f2" stroke="#e0569b" stroke-width="4" />
+              </g>
+              <!-- hero raised fist -->
+              <g class="fx fx-hero fist">
+                <path d="M160 150 Q176 128 172 104" stroke="#e0569b" stroke-width="4" fill="none" />
+                <circle cx="172" cy="98" r="13" fill="#ffe3f2" stroke="#e0569b" stroke-width="4" />
+              </g>
+            </g>
+
+            <!-- AMAZED sparkles -->
+            <g class="fx fx-amazed sparkles" fill="#ffe066" stroke="#f0a500" stroke-width="1.5" stroke-linejoin="round">
+              <path class="sp s1" d="M30 60 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" />
+              <path class="sp s2" d="M190 52 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5z" />
+              <path class="sp s3" d="M196 130 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" />
+              <path class="sp s4" d="M22 124 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" />
+            </g>
+            <!-- DIZZY stars orbiting -->
+            <g class="fx fx-dizzy orbit" fill="#b28dff" stroke="#7a4fd1" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M40 40 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" />
+              <path d="M180 36 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" />
+              <path d="M110 14 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" />
+            </g>
+            <!-- SILLY sweat/laugh drop -->
+            <g class="fx fx-silly">
+              <path d="M184 92 q8 12 0 18 q-8 -6 0 -18z" fill="#8fd3ff" stroke="#3a8fd1" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="bubble-col">
+          <div class="speech" id="speech" role="status" aria-live="polite">
+            <p id="quip">Hi hi! I'm Momo 🐾 Tap some numbers and let's do silly math!</p>
+          </div>
+          <div class="badge-slot">
+            <span class="badge" id="badge" hidden>🏅 Badge</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Display -->
+      <div class="screen" id="screen">
+        <div class="screen-top">
+          <div class="history" id="history" aria-label="Expression">&nbsp;</div>
+          <div class="mode-pill" id="modePill" data-mode="checking" title="Where the math brain lives">
+            <span class="mode-dot" aria-hidden="true"></span><span id="modeText">Checking brain…</span>
+          </div>
+        </div>
+        <output class="main-display" id="display" aria-live="polite">0</output>
+      </div>
+
+      <!-- Funny buttons -->
+      <div class="fun-row" role="group" aria-label="Funny functions">
+        <button class="key fun fun-power" data-fn="power_level" type="button"><span class="fun-emoji">⚡</span><span>Power Level</span></button>
+        <button class="key fun fun-snack" data-fn="snack_split" type="button"><span class="fun-emoji">🍕</span><span>Snack Split</span></button>
+        <button class="key fun fun-dice" data-fn="magic_dice" type="button"><span class="fun-emoji">🎲</span><span>Magic Dice</span></button>
+      </div>
+
+      <!-- Keypad -->
+      <div class="keypad" role="group" aria-label="Keypad">
+        <button class="key util" data-action="clear" type="button" aria-label="Clear">C</button>
+        <button class="key util" data-action="back" type="button" aria-label="Backspace">⌫</button>
+        <button class="key util" data-action="percent" type="button" aria-label="Percent">%</button>
+        <button class="key op" data-op="÷" type="button" aria-label="Divide">÷</button>
+
+        <button class="key num" data-digit="7" type="button">7</button>
+        <button class="key num" data-digit="8" type="button">8</button>
+        <button class="key num" data-digit="9" type="button">9</button>
+        <button class="key op" data-op="×" type="button" aria-label="Multiply">×</button>
+
+        <button class="key num" data-digit="4" type="button">4</button>
+        <button class="key num" data-digit="5" type="button">5</button>
+        <button class="key num" data-digit="6" type="button">6</button>
+        <button class="key op" data-op="-" type="button" aria-label="Minus">−</button>
+
+        <button class="key num" data-digit="1" type="button">1</button>
+        <button class="key num" data-digit="2" type="button">2</button>
+        <button class="key num" data-digit="3" type="button">3</button>
+        <button class="key op" data-op="+" type="button" aria-label="Plus">+</button>
+
+        <button class="key num zero" data-digit="0" type="button">0</button>
+        <button class="key num" data-action="dot" type="button" aria-label="Decimal point">.</button>
+        <button class="key eq" data-action="equals" type="button" aria-label="Equals">=</button>
+      </div>
+
+      <p class="hint">Keyboard works too: 0–9 &nbsp;+ − * / % &nbsp;Enter = &nbsp;Backspace ⌫ &nbsp;Esc = C</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
